@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
 import { captures, docs, install, release, repo } from './product.js';
 import { InstallReplay } from './InstallReplay';
 import { BackToTop, ThemeControl } from './PageControls';
@@ -72,7 +72,7 @@ function CopyCommands({ commands }: { commands: string[] }) {
 }
 
 function WindowBar({ name, right }: { name: string; right?: string }) {
-  return <div className="window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>{name}</span>{right && <span className="window-meta">{right}</span>}</div>;
+  return <div className="window-bar" data-trailing-label={Boolean(right)}><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>{name}</span>{right && <span className="window-meta">{right}</span>}</div>;
 }
 
 function SiteHeader() {
@@ -102,9 +102,18 @@ function SiteHeader() {
     };
   }, [open]);
 
+  function goHome(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpen(false);
+    if (window.location.hash !== '#top') window.history.pushState(null, '', '#top');
+    header.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
   return <header className="site-header" id="top" tabIndex={-1} ref={header}>
     <div className="wrap header-row">
-      <a className="brand" href="#top" aria-label="dockdock home" onClick={() => setOpen(false)}><BrandMark /><span>dockdock</span></a>
+      <a className="brand" href="#top" aria-label="dockdock home" onClick={goHome}><BrandMark /><span>dockdock</span></a>
       <button type="button" ref={toggle} className="icon-button nav-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'}
         aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(current => !current)}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -148,18 +157,15 @@ export function App() {
           <p className="platforms">Linux <span>/</span> macOS <span>/</span> Windows</p>
         </div>
         <figure className="hero-visual">
-          <div className="terminal-window">
-            <WindowBar name="bash · ~/Downloads" right="install replay" />
+          <div className="terminal-window hero-terminal"
+            title="Click the terminal to replay the installation"
+            onClick={event => { if (!window.getSelection()?.toString() && !(event.target as Element).closest('button')) setReplayRun(run => run + 1); }}>
+            <WindowBar name="bash · ~/Downloads" />
             <div id="hero-terminal">
               <InstallReplay id="installer-transcript" key={replayRun} />
             </div>
           </div>
-          <figcaption className="hero-caption">
-            <span><span className="status-dot" aria-hidden="true" /> Recorded Linux output · nothing runs here</span>
-            <span className="terminal-actions">
-              <button type="button" aria-controls="hero-terminal" onClick={() => setReplayRun(run => run + 1)}><span aria-hidden="true">↻</span> Replay install</button>
-            </span>
-          </figcaption>
+          <figcaption className="hero-caption"><span><span className="status-dot" aria-hidden="true" /> Recorded Linux output · nothing runs here</span></figcaption>
         </figure>
       </section>
 
