@@ -1,0 +1,12 @@
+name: dockdock-web
+services:
+  website:
+    image: ${DOCKDOCK_WEB_IMAGE:?Set DOCKDOCK_WEB_IMAGE to the published SHA tag}
+    ports:
+      - "127.0.0.1:${APP_PORT:-54783}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

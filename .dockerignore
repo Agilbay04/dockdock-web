@@ -1,0 +1,16 @@
+**
+!package.json
+!pnpm-lock.yaml
+!index.html
+!tsconfig.json
+!vite.config.ts
+!public/
+!public/**
+!src/
+!src/**
+!tests/
+!tests/**
+!scripts/
+!scripts/nginx.conf
+**/.env
+**/.env.*
