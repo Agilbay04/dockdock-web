@@ -6,8 +6,8 @@ import { BackToTop, ThemeControl } from './PageControls';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
-function BrandMark({ className = '' }: { className?: string }) {
-  return <span className={`brand-mark ${className}`} aria-hidden="true"><img src={asset('images/whale.png')} width="1904" height="1338" alt="" /></span>;
+function BrandMark() {
+  return <span className="brand-mark" aria-hidden="true"><img src={asset('images/whale.png')} width="1904" height="1338" alt="" /></span>;
 }
 
 function SectionLabel({ command }: { command: string }) {
@@ -150,7 +150,7 @@ export function App() {
     <main id="main" tabIndex={-1}>
       <section className="hero wrap" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <div className="hero-identity"><BrandMark className="hero-mark" /><a className="release" href={release.url}><span className="status-dot" aria-hidden="true" /> {release.tag} <span className="release-rule" aria-hidden="true" /> Compose over SSH <span aria-hidden="true">↗</span></a></div>
+          <div className="hero-identity"><a className="release" href={release.url}><span className="status-dot" aria-hidden="true" /> {release.tag} <span className="release-rule" aria-hidden="true" /> Latest release <span aria-hidden="true">↗</span></a></div>
           <h1 id="hero-title">Docker in<br />your <em>terminal.</em></h1>
           <p className="lead">A mouse-enabled terminal dashboard for Docker containers, Compose projects, images, volumes and networks. One Go binary, no browser, web server or background service.</p>
           <div className="hero-actions"><a className="button button-primary" href="#install"><span aria-hidden="true">$</span> Install dockdock <span aria-hidden="true">↓</span></a><a className="button button-outline" href="#showcase">Explore the UI <span aria-hidden="true">↗</span></a></div>
@@ -204,7 +204,7 @@ export function App() {
         </div>
       </section>
     </main>
-    <footer className="site-footer"><div className="wrap footer-row"><div className="footer-brand"><BrandMark /><div><a className="footer-name" href="#top">dockdock</a><p>© 2026 Agil · MIT license</p></div></div><div className="footer-links"><a href={repo}>Source <span aria-hidden="true">↗</span></a><a href={`${repo}/releases`}>Releases <span aria-hidden="true">↗</span></a><a href={`${repo}/issues`}>Issues <span aria-hidden="true">↗</span></a></div></div></footer>
+    <footer className="site-footer"><div className="wrap footer-row"><div className="footer-brand"><a className="footer-name" href="#top">dockdock</a><p>© 2026 Agil · MIT license</p></div><div className="footer-links"><a href={repo}>Source <span aria-hidden="true">↗</span></a><a href={`${repo}/releases`}>Releases <span aria-hidden="true">↗</span></a><a href={`${repo}/issues`}>Issues <span aria-hidden="true">↗</span></a></div></div></footer>
     <BackToTop />
     <dialog ref={dialog} className="shot-dialog" aria-label={current.label} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className="dialog-body"><div className="dialog-header"><span>{current.label}</span><form method="dialog"><button type="submit" className="button button-outline" autoFocus>Close <span aria-hidden="true">×</span></button></form></div><img src={asset(current.image)} width={current.width} height={current.height} alt={current.alt} /></div>

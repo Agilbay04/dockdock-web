@@ -82,7 +82,7 @@ figure, p, h1, h2, h3, pre { margin: 0; }
 
 .hero { min-height: min(43rem, calc(100svh - 4.75rem)); display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(1.4rem, 4vw, 4.3rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 7rem); }
 .hero-identity { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-bottom: 1.35rem; }
-.hero-mark { width: clamp(2.9rem, 5vw, 4.6rem); padding: .31rem; }
+
 .release { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; color: var(--cyan); font: .73rem var(--mono); background: var(--cyan-surface); border: 1px solid var(--cyan-line); padding: .55rem .75rem; border-radius: 4px; }
 .release:hover { border-color: var(--cyan); }
 .status-dot { display: inline-block; width: .42rem; height: .42rem; border-radius: 50%; background: var(--cyan); flex: none; }
@@ -168,7 +168,7 @@ h2 { font-size: clamp(2rem, 3.45vw, 3.35rem); line-height: 1.12; }
 .downloads a span { color: var(--cyan); }
 .site-footer { border-top: 1px solid var(--line); background: var(--footer); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1.3rem; padding-block: 1.65rem; }
-.footer-brand { display: flex; align-items: center; gap: .9rem; }
+
 
 .footer-name { font: 1rem var(--mono); }
 .footer-brand p { font: .71rem var(--mono); color: var(--quiet); margin-top: .25rem; }
